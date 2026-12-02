@@ -4,9 +4,9 @@ description: "Interactive p5.js MicroSim that lets learners compose an xAPI `res
 status: approved
 library: p5.js
 bloom_level: Apply
-image: /sims/result-field-composition-explorer/result-field-composition-explorer.png
-og:image: /sims/result-field-composition-explorer/result-field-composition-explorer.png
-twitter:image: /sims/result-field-composition-explorer/result-field-composition-explorer.png
+image: sims/result-field-composition-explorer/result-field-composition-explorer.png
+og:image: sims/result-field-composition-explorer/result-field-composition-explorer.png
+twitter:image: sims/result-field-composition-explorer/result-field-composition-explorer.png
 social:
   cards: false
 ---

@@ -2,6 +2,7 @@
 
 [![MkDocs](https://img.shields.io/badge/Made%20with-MkDocs-526CFE?logo=materialformkdocs)](https://www.mkdocs.org/)
 [![Material for MkDocs](https://img.shields.io/badge/Material%20for%20MkDocs-526CFE?logo=materialformkdocs)](https://squidfunk.github.io/mkdocs-material/)
+[![Zensical](https://img.shields.io/badge/Also%20builds%20with-Zensical-1a1a2e)](https://zensical.org)
 [![GitHub Pages](https://img.shields.io/badge/View%20on-GitHub%20Pages-blue?logo=github)](https://dmccreary.github.io/xapi-course/)
 [![Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-DA7857?logo=anthropic)](https://claude.ai/code)
 [![Claude Skills](https://img.shields.io/badge/Uses-Claude%20Skills-DA7857?logo=anthropic)](https://github.com/dmccreary/ibook-skills)
@@ -15,7 +16,7 @@ Visit the interactive textbook at: [https://dmccreary.github.io/xapi-course/](ht
 
 ## Overview
 
-This is an interactive, AI-generated intelligent textbook on the xAPI (Experience API) standard, designed for software professionals implementing xAPI in Level 3 intelligent textbooks and learning systems. Built with MkDocs Material, it covers the full arc of xAPI work: from the statement model and verb vocabulary design, through LRS architecture and authentication, to bandwidth optimization, privacy compliance, and production pipeline operations.
+This is an interactive, AI-generated intelligent textbook on the xAPI (Experience API) standard, designed for software professionals implementing xAPI in Level 3 intelligent textbooks and learning systems. Built with MkDocs and the Material theme — it also builds with [Zensical](https://zensical.org), the Rust-based successor to MkDocs from the same team — it covers the full arc of xAPI work: from the statement model and verb vocabulary design, through LRS architecture and authentication, to bandwidth optimization, privacy compliance, and production pipeline operations.
 
 The textbook is structured around a learning graph of concepts with explicit dependency sequencing. Every visual element is interactive — 50 MicroSims built with p5.js and vis-network let you manipulate real xAPI constructs, explore LRS architectures, compare authentication schemes, and walk through statement lifecycle flows. This isn't a spec document with screenshots; it's a hands-on workbench.
 
@@ -33,22 +34,26 @@ cd xapi-course
 ### Install Dependencies
 
 ```bash
-pip install mkdocs mkdocs-material mkdocs-glightbox
+pip install mkdocs mkdocs-material mkdocs-glightbox   # the established builder
+pip install zensical                                   # the new one
 ```
 
-### Serve Locally
+### Build and Serve Locally
 
 ```bash
+mkdocs build
 mkdocs serve
+# or: zensical build -s
+# or: zensical serve
 ```
 
 Open your browser to `http://localhost:8000/xapi-course/`
 
 ### Deploy to GitHub Pages
 
-```bash
-mkdocs gh-deploy
-```
+Every push to `main` builds and deploys automatically via
+[`.github/workflows/docs.yml`](.github/workflows/docs.yml) (GitHub Actions →
+GitHub Pages). There is no manual deploy step.
 
 ### Using the Book
 
@@ -117,6 +122,7 @@ This project is built on the shoulders of giants:
 
 - **[MkDocs](https://www.mkdocs.org/)** — Static site generator optimized for project documentation
 - **[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)** — Beautiful, responsive theme with powerful search
+- **[Zensical](https://zensical.org)** — the Rust-based successor to MkDocs, built by the Material for MkDocs team, which this project also builds with
 - **[p5.js](https://p5js.org/)** — Creative coding library from NYU ITP, powering the MicroSims
 - **[vis-network](https://visjs.org/)** — Network visualization library for learning graphs and architecture diagrams
 - **[Claude AI](https://claude.ai)** by Anthropic — AI-assisted content generation and MicroSim authoring

@@ -4,7 +4,9 @@ description: "Manipulate a fake interactive textbook component (slider, button, 
 status: approved
 library: p5.js
 bloom_level: "Apply"
-image: ./component-instrumentation-microsim.png
+image: sims/component-instrumentation-microsim/component-instrumentation-microsim.png
+social:
+  cards: false
 ---
 # Component Instrumentation MicroSim
 <iframe src="main.html" width="100%" height="622" scrolling="no"></iframe>

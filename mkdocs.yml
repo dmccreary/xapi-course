@@ -90,6 +90,8 @@ nav:
       - Graph Quality Analysis: learning-graph/quality-metrics.md
       - Taxonomy Distribution: learning-graph/taxonomy-distribution.md
       - Quiz Generation Report: learning-graph/quiz-generation-report.md
+      - Book Metrics: learning-graph/book-metrics.md
+      - Chapter Metrics: learning-graph/chapter-metrics.md
 
 # MicroSims, Interactive Infographics and other interactive content
   - MicroSims:
@@ -158,6 +160,8 @@ nav:
 # Theme configuration
 theme:
   name: material
+  variant: classic
+  custom_dir: overrides
   # Once a logo is generated, point this at docs/img/logo.png or a mascot pose:
   logo: img/mascot/neutral.png
   favicon: img/favicon.ico
@@ -198,13 +202,6 @@ plugins:
       zoomable: true
       draggable: true
 
-# Hooks -- loaded as raw Python modules, not plugins (avoids name collisions).
-# `plugins/social_override.py` overrides og:image and twitter:image with the
-# page's `image:` frontmatter value when present. Pages without `image:` are
-# untouched -- mkdocs-material's default meta tags pass through unchanged.
-hooks:
-  - plugins/social_override.py
-
 # Markdown extensions
 markdown_extensions:
   - md_in_html
@@ -234,18 +231,20 @@ extra_css:
 extra_javascript:
   - js/extra.js
 
-# Exclude prompt scratch files and TODOs from build/search/sitemap
-exclude_docs: |
-  **/image-prompt*.md
-  **/image-prompts*.md
-  **/cover-prompt.md
-  **/TODO.md
-  img/cover-image-prompt.md
+# MkDocs-only guard: warns on `mkdocs serve` (Zensical never loads `hooks:`
+# entries, and this hook stays silent on `build`, so `mkdocs build --strict`
+# still passes clean). See hooks/mkdocs_serve_warning.py.
+hooks:
+  - hooks/mkdocs_serve_warning.py
 
-# Rebuild on changes during `mkdocs serve`
-watch:
-  - docs
-  - mkdocs.yml
+# Exclude prompt scratch files and TODOs from build/search/sitemap.
+# Globs are substring-match (**/*image-prompt*.md), not prefix-anchored, so
+# a variant like `mascot-image-prompts.md` is still caught.
+exclude_docs: |
+  **/*image-prompt*.md
+  **/*cover-prompt*.md
+  **/TODO.md
+  **/TODO.txt
 
 # Copyright
 copyright: 'Copyright &copy; 2026 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.'

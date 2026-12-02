@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{#
+  Per-page social preview meta tags (og:image / twitter:image), driven by a
+  page's own `image:` frontmatter. Deliberately a no-op for pages that don't
+  declare `image:` -- there is no site-wide default image, so the `social`
+  plugin's own auto-generated card can still own those pages.
+
+  This replaces the old `hooks:`-based `plugins/social_override.py`, which
+  only ran under MkDocs (`hooks:` is unsupported under Zensical) -- this
+  template override is what makes the feature work on both builders from one
+  source of truth.
+
+  Every page with `image:` frontmatter also needs `social: {cards: false}`
+  frontmatter, since the `social` plugin is active in this book's
+  `plugins:` list: its own post-processing auto-generates a
+  `/assets/images/social/<page>.png` card that doesn't check page-level
+  `image:` frontmatter, so without `cards: false` it collides with this
+  override's tag with no defined winner.
+#}
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.meta and page.meta.image %}
+    {% set image_url = config.site_url ~ page.meta.image %}
+    {% set social_title = (page.meta.title if page.meta.title else config.site_name) %}
+    {% set social_description = (page.meta.description if page.meta.description else config.site_description) %}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ social_title }}">
+    <meta property="og:description" content="{{ social_description }}">
+    <meta property="og:image" content="{{ image_url }}">
+    <meta property="og:url" content="{{ page.canonical_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ social_title }}">
+    <meta name="twitter:description" content="{{ social_description }}">
+    <meta name="twitter:image" content="{{ image_url }}">
+  {% endif %}
+{% endblock %}

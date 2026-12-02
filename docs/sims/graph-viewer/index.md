@@ -4,7 +4,9 @@ description: "View the learning graph for the xAPI for intelligent textbooks as 
 status: approved
 library: vis-network
 bloom_level: "Analyze"
-image: /sims/graph-viewer/graph-viewer.png
+image: sims/graph-viewer/graph-viewer.png
+social:
+  cards: false
 ---
 # Learning Graph Viewer
 

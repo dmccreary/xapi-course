@@ -4,9 +4,9 @@ description: "Interactive p5.js composer for xAPI statement patterns. Pick a pat
 status: approved
 library: p5.js
 bloom_level: Create
-image: /sims/statement-pattern-composer/statement-pattern-composer.png
-og:image: /sims/statement-pattern-composer/statement-pattern-composer.png
-twitter:image: /sims/statement-pattern-composer/statement-pattern-composer.png
+image: sims/statement-pattern-composer/statement-pattern-composer.png
+og:image: sims/statement-pattern-composer/statement-pattern-composer.png
+twitter:image: sims/statement-pattern-composer/statement-pattern-composer.png
 social:
   cards: false
 ---

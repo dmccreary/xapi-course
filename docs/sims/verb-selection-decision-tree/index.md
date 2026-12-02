@@ -4,9 +4,9 @@ description: "Interactive Mermaid decision tree that walks the four questions fo
 status: approved
 library: Mermaid
 bloom_level: Evaluate
-image: /sims/verb-selection-decision-tree/verb-selection-decision-tree.png
-og:image: /sims/verb-selection-decision-tree/verb-selection-decision-tree.png
-twitter:image: /sims/verb-selection-decision-tree/verb-selection-decision-tree.png
+image: sims/verb-selection-decision-tree/verb-selection-decision-tree.png
+og:image: sims/verb-selection-decision-tree/verb-selection-decision-tree.png
+twitter:image: sims/verb-selection-decision-tree/verb-selection-decision-tree.png
 social:
   cards: false
 ---

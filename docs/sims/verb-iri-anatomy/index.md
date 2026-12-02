@@ -4,9 +4,9 @@ description: "Interactive p5.js explorer that decomposes a verb IRI into its thr
 status: approved
 library: p5.js
 bloom_level: Understand
-image: /sims/verb-iri-anatomy/verb-iri-anatomy.png
-og:image: /sims/verb-iri-anatomy/verb-iri-anatomy.png
-twitter:image: /sims/verb-iri-anatomy/verb-iri-anatomy.png
+image: sims/verb-iri-anatomy/verb-iri-anatomy.png
+og:image: sims/verb-iri-anatomy/verb-iri-anatomy.png
+twitter:image: sims/verb-iri-anatomy/verb-iri-anatomy.png
 social:
   cards: false
 ---

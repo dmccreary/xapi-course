@@ -4,9 +4,9 @@ description: "Interactive Mermaid pipeline tracing the lifecycle of a voided xAP
 status: approved
 library: Mermaid
 bloom_level: Analyze
-image: /sims/voiding-lifecycle-flow/voiding-lifecycle-flow.png
-og:image: /sims/voiding-lifecycle-flow/voiding-lifecycle-flow.png
-twitter:image: /sims/voiding-lifecycle-flow/voiding-lifecycle-flow.png
+image: sims/voiding-lifecycle-flow/voiding-lifecycle-flow.png
+og:image: sims/voiding-lifecycle-flow/voiding-lifecycle-flow.png
+twitter:image: sims/voiding-lifecycle-flow/voiding-lifecycle-flow.png
 social:
   cards: false
 ---
